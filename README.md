@@ -1,9 +1,9 @@
-# ptero-js — Pterodactyl Panel (Node.js + Java Edition)
+# ptero-js — Pterodactyl Panel
 
 A fast, lightweight, single-process **Node.js + TypeScript** edition of **Pterodactyl Panel v1.15.2**. Designed for **Docker VPS hosts, non-systemd Linux containers, and low-spec servers** — with zero PHP, Nginx, Redis, or Wings setup required.
 
-> **Based on:** [Pterodactyl Panel v1.15.2](https://pterodactyl.io) ([github.com/pterodactyl/panel](https://github.com/pterodactyl/panel))  
-> **This edition by MahimOp**, based on ptero-js by Jishnu (JTG Studio).
+> **Based on:** [Pterodactyl Panel v1.15.2](https://pterodactyl.io) 
+> **This edition by MahimOp**,
 
 ---
 
@@ -28,30 +28,6 @@ Unzip the panel onto your server, then:
 cd ptero-js-main
 bash install.sh
 ```
-
-The **Update** menu is off until you set `PTERO_REPO=https://github.com/you/repo` to your own copy.
-
-The installer sets up **Node.js 22+**, **Temurin Java 21**, **PM2**, configures SQLite + `.env`, creates your Admin user, and starts the panel.
-
-### Installer Shortcuts
-
-| Command | Action |
-|---|---|
-| `bash install.sh` | Open interactive menu (Install, Update, Create Admin, Uninstall, Cloudflare PM2) |
-| `bash install.sh cloudflare` | Install `cloudflared` and manage Cloudflare Tunnel via PM2 (Quick or Token) |
-| `bash install.sh status` | Show panel, Node.js, Java, and PM2 status |
-| `bash install.sh start` / `stop` / `restart` | Control the background PM2 service |
-| `bash install.sh version` | Display installed version |
-
-### Manual / Development Run
-
-```bash
-npm install
-cp .env.example .env
-npx tsx scripts/cli.ts seed
-npm run dev
-```
-
 ---
 
 ## Supported Software & Java
@@ -110,6 +86,4 @@ More docs: [Migration Guide](docs/MIGRATION.md) · [Testing Guide](docs/TESTING.
 ## License & Credits
 
 - **This edition** (Nova interface and themes): **MahimOp**
-- Node.js + Java Edition it is based on: Jishnu (JTG Studio)
-- Built on [Pterodactyl Panel v1.15.2](https://pterodactyl.io) (Copyright © 2015–2021 Dane Everitt and contributors)
 - Licensed under the [MIT License](LICENSE)
