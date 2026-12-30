@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="<%= csrfToken %>">
+    <meta name="robots" content="noindex">
+    <title><%= siteName %> - First-Run Admin Setup</title>
+    <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #1f2933;
+            color: #e5e7eb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .setup-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+        }
+        .setup-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .setup-brand-title {
+            font-size: 24px;
+            font-weight: 500;
+            color: #f9fafb;
+            letter-spacing: -0.01em;
+        }
+        .setup-brand-sub {
+            font-size: 13px;
+            color: #9aa5b1;
+            margin-top: 4px;
+        }
+        .setup-card {
+            width: 100%;
+            max-width: 680px;
+            background: #ffffff;
+            color: #334e68;
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+        .setup-mascot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .setup-mascot img {
+            width: 150px;
+            height: auto;
+            display: block;
+        }
+        @media (max-width: 680px) {
+            .setup-card {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+                gap: 16px;
+            }
+            .setup-mascot img {
+                width: 96px;
+            }
+        }
+        .setup-heading {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2933;
+        }
+        .setup-desc {
+            margin: 0 0 18px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #616e7c;
+        }
+        .setup-alert {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 13px;
+            line-height: 1.45;
+            margin-bottom: 16px;
+        }
+        .setup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 520px) {
+            .setup-grid { grid-template-columns: 1fr; }
+        }
+        .field {
+            margin-bottom: 14px;
+        }
+        .field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #52606d;
+            margin-bottom: 5px;
+        }
+        .field input {
+            width: 100%;
+            height: 40px;
+            padding: 0 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd2d9;
+            background: #f5f7fa;
+            color: #1f2933;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .field input:focus {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+        }
+        .field-hint {
+            font-size: 11.5px;
+            color: #7b8794;
+            margin-top: 4px;
+        }
+        .setup-submit {
+            width: 100%;
+            height: 42px;
+            margin-top: 6px;
+            border: 0;
+            border-radius: 6px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.08s ease;
+        }
+        .setup-submit:hover {
+            background: #1d4ed8;
+        }
+        .setup-submit:active {
+            transform: translateY(1px);
+        }
+        .setup-footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #9aa5b1;
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="/nova/themes.css?v=1">
+    <style>
+        html, body { background: rgb(var(--n800)); color: rgb(var(--n200)); }
+        .setup-brand-title { color: rgb(var(--n50)); }
+        .setup-brand-sub { color: rgb(var(--n400)); }
+        .setup-card { background: rgb(var(--n700)); color: rgb(var(--n100)); border: 1px solid rgb(var(--n600)); border-radius: 20px; }
+        .setup-card label { color: rgb(var(--n200)) !important; }
+        .setup-card input { background: rgb(var(--n900)) !important; color: rgb(var(--n50)) !important; border-color: rgb(var(--n600)) !important; }
+        .setup-card button[type="submit"] { background: rgb(var(--a)) !important; border-color: rgb(var(--a)) !important; color: rgb(var(--oa)) !important; }
+    </style>
+</head>
+<body>
+    <main class="setup-shell">
+        <div class="setup-brand">
+            <div class="setup-brand-title">Setup <%= siteName %></div>
+            <div class="setup-brand-sub">Create your first root administrator account</div>
+        </div>
+
+        <section class="setup-card" aria-label="Create Administrator Account">
+            <div class="setup-mascot">
+                <img src="/assets/svgs/pterodactyl.svg" alt="Pterodactyl">
+            </div>
+            <div>
+            <h1 class="setup-heading">Initial Administrator Setup</h1>
+            <p class="setup-desc">
+                Create your root admin account to access the Pterodactyl panel, servers, and admin settings.
+            </p>
+
+            <% if (error) { %>
+                <div class="setup-alert" role="alert"><%= error %></div>
+            <% } %>
+
+            <form method="POST" action="/auth/setup" autocomplete="on">
+                <input type="hidden" name="_token" value="<%= csrfToken %>">
+
+                <div class="field">
+                    <label for="email">Admin Email</label>
+                    <input id="email" name="email" type="email" required maxlength="191"
+                           value="<%= form.email || '' %>" placeholder="admin@example.com" autofocus>
+                </div>
+
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" required minlength="3" maxlength="32"
+                           pattern="[A-Za-z0-9._\-]{3,32}"
+                           value="<%= form.username || '' %>" placeholder="admin">
+                    <div class="field-hint">3–32 characters: letters, numbers, dots, underscores, or hyphens.</div>
+                </div>
+
+                <div class="setup-grid">
+                    <div class="field">
+                        <label for="name_first">First Name</label>
+                        <input id="name_first" name="name_first" type="text" maxlength="64"
+                               value="<%= form.name_first || 'System' %>" placeholder="System">
+                    </div>
+                    <div class="field">
+                        <label for="name_last">Last Name</label>
+                        <input id="name_last" name="name_last" type="text" maxlength="64"
+                               value="<%= form.name_last || 'Admin' %>" placeholder="Admin">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" required minlength="8" maxlength="128"
+                           autocomplete="new-password" placeholder="Minimum 8 characters">
+                </div>
+
+                <div class="field">
+                    <label for="password_confirmation">Confirm Password</label>
+                    <input id="password_confirmation" name="password_confirmation" type="password" required minlength="8" maxlength="128"
+                           autocomplete="new-password" placeholder="Re-enter your password">
+                </div>
+
+                <button type="submit" class="setup-submit">Create Administrator &amp; Sign In</button>
+            </form>
+            </div>
+        </section>
+
+        <div class="setup-footer">
+            This setup page locks permanently as soon as the first administrator account is created.
+        </div>
+    </main>
+</body>
+</html>

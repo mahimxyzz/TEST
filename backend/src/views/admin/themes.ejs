@@ -1,0 +1,25 @@
+<%- include('partials/header', { title: 'Themes', activeNav: 'themes', contentHeader: '<h1>Themes<small>Pick the look everyone sees by default. Each user can still choose their own.</small></h1>' }) %>
+<div class="nv-gallery">
+    <% themes.forEach(function (t) { %>
+    <form method="POST" action="/admin/themes" class="nv-card">
+        <input type="hidden" name="theme" value="<%= t.id %>">
+        <div class="nv-preview" style="background:<%= t.bg %>">
+            <i style="background:<%= t.surface %>"></i>
+            <div>
+                <i style="background:<%= t.surface %>"></i>
+                <i style="background:<%= t.accent %>"></i>
+            </div>
+        </div>
+        <div class="nv-card-body">
+            <strong><%= t.name %></strong>
+            <span><%= t.blurb %></span>
+            <% if (t.id === panelTheme) { %>
+            <button type="button" class="btn btn-default" disabled>Panel default</button>
+            <% } else { %>
+            <button type="submit" class="btn btn-primary">Set as default</button>
+            <% } %>
+        </div>
+    </form>
+    <% }) %>
+</div>
+<%- include('partials/footer') %>
